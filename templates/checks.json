@@ -1,0 +1,14 @@
+{
+  "title": "需求逐項驗收",
+  "checks": [
+    {
+      "id": "R01",
+      "group": "requirement",
+      "level": "P1",
+      "label": "依需求單填寫操作、元件、預期",
+      "manual": "UNTESTED",
+      "note": "待取得規格",
+      "evidence": "尚無原始需求單"
+    }
+  ]
+}

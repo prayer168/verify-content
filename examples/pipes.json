@@ -1,0 +1,347 @@
+{
+  "title": "連通管探險站｜液面、動畫與重設",
+  "scope": "#pipeSimulator",
+  "steps": [
+    {
+      "click": ".tab[data-tab=\"lab\"]"
+    },
+    {
+      "fill": "#flowSpeed",
+      "value": "2"
+    },
+    {
+      "select": "#vesselShape",
+      "value": "equal"
+    },
+    {
+      "wait": 100,
+      "shot": "equalStart"
+    },
+    {
+      "click": "#labForm button[type=submit]"
+    },
+    {
+      "wait": 380,
+      "shot": "equalMid"
+    },
+    {
+      "wait": 1050,
+      "shot": "equal"
+    },
+    {
+      "select": "#vesselShape",
+      "value": "unequal"
+    },
+    {
+      "wait": 100,
+      "shot": "unequalStart"
+    },
+    {
+      "click": "#labForm button[type=submit]"
+    },
+    {
+      "wait": 380,
+      "shot": "unequalMid"
+    },
+    {
+      "wait": 1050,
+      "shot": "unequal"
+    },
+    {
+      "select": "#vesselShape",
+      "value": "three"
+    },
+    {
+      "wait": 100,
+      "shot": "threeStart"
+    },
+    {
+      "click": "#labForm button[type=submit]"
+    },
+    {
+      "wait": 380,
+      "shot": "threeMid"
+    },
+    {
+      "wait": 1050,
+      "shot": "three"
+    },
+    {
+      "select": "#vesselShape",
+      "value": "curved"
+    },
+    {
+      "wait": 100,
+      "shot": "curvedStart"
+    },
+    {
+      "click": "#labForm button[type=submit]"
+    },
+    {
+      "wait": 380,
+      "shot": "curvedMid"
+    },
+    {
+      "wait": 1050,
+      "shot": "curved"
+    },
+    {
+      "click": "#labForm button[type=submit]"
+    },
+    {
+      "wait": 120,
+      "click": "#resetLab"
+    },
+    {
+      "wait": 1450,
+      "shot": "reset"
+    }
+  ],
+  "probe": "() => {\n const o={}, q=s=>document.querySelector(s);\n const lines=[...document.querySelectorAll('.water-line')];\n o.n=lines.length;\n lines.forEach((l,i)=>{\n const r=q('#water-'+i), m=l.getCTM();\n const a=new DOMPoint(l.x1.baseVal.value,l.y1.baseVal.value).matrixTransform(m);\n const b=new DOMPoint(l.x2.baseVal.value,l.y2.baseVal.value).matrixTransform(m);\n o['center'+i]=(a.y+b.y)/2; o['edge'+i]=a.y-b.y;\n o['top'+i]=r.getBoundingClientRect().top;\n const box=r.getBBox();\n o['h'+i]=box.height; o['w'+i]=box.width;\n o['offset'+i]=l.y1.baseVal.value-box.y;\n });\n o.valve=q('#valveText').textContent;\n o.badge=q('#balanceBadge').textContent;\n o.feedback=q('#labResult').textContent;\n return o\n}",
+  "checks": [
+    {
+      "id": "C01",
+      "group": "requirement",
+      "label": "equal 杯數",
+      "level": "P1",
+      "expect": 2,
+      "read": "equal.n"
+    },
+    {
+      "id": "C02",
+      "group": "model",
+      "label": "equal 平衡等高 CSS px",
+      "level": "P1",
+      "expect": 0,
+      "law": "balance",
+      "args": [
+        "equal.top0",
+        "equal.top1"
+      ],
+      "tol": 1
+    },
+    {
+      "id": "C03",
+      "group": "sync",
+      "label": "equal 平衡文字",
+      "level": "P1",
+      "expect": "已平衡：水面等高",
+      "read": "equal.badge"
+    },
+    {
+      "id": "C04",
+      "group": "motion",
+      "label": "equal 過渡時描邊貼合水體 SVG px",
+      "level": "P1",
+      "expect": 0,
+      "read": "equalMid.offset0",
+      "tol": 2
+    },
+    {
+      "id": "C05",
+      "group": "model",
+      "label": "equal 等深直壁假設下截面積變化（示意風險）",
+      "level": "P2",
+      "expect": 0,
+      "law": "volume",
+      "args": [
+        "equalStart.w0",
+        "equalStart.h0",
+        "equal.h0",
+        "equalStart.w1",
+        "equalStart.h1",
+        "equal.h1"
+      ],
+      "tol": 300,
+      "assumption": "僅假設截面等深，非教材定量要求"
+    },
+    {
+      "id": "C06",
+      "group": "requirement",
+      "label": "unequal 杯數",
+      "level": "P1",
+      "expect": 2,
+      "read": "unequal.n"
+    },
+    {
+      "id": "C07",
+      "group": "model",
+      "label": "unequal 平衡等高 CSS px",
+      "level": "P1",
+      "expect": 0,
+      "law": "balance",
+      "args": [
+        "unequal.top0",
+        "unequal.top1"
+      ],
+      "tol": 1
+    },
+    {
+      "id": "C08",
+      "group": "sync",
+      "label": "unequal 平衡文字",
+      "level": "P1",
+      "expect": "已平衡：水面等高",
+      "read": "unequal.badge"
+    },
+    {
+      "id": "C09",
+      "group": "motion",
+      "label": "unequal 過渡時描邊貼合水體 SVG px",
+      "level": "P1",
+      "expect": 0,
+      "read": "unequalMid.offset0",
+      "tol": 2
+    },
+    {
+      "id": "C10",
+      "group": "model",
+      "label": "unequal 等深直壁假設下截面積變化（示意風險）",
+      "level": "P2",
+      "expect": 0,
+      "law": "volume",
+      "args": [
+        "unequalStart.w0",
+        "unequalStart.h0",
+        "unequal.h0",
+        "unequalStart.w1",
+        "unequalStart.h1",
+        "unequal.h1"
+      ],
+      "tol": 300,
+      "assumption": "僅假設截面等深，非教材定量要求"
+    },
+    {
+      "id": "C11",
+      "group": "requirement",
+      "label": "three 杯數",
+      "level": "P1",
+      "expect": 3,
+      "read": "three.n"
+    },
+    {
+      "id": "C12",
+      "group": "model",
+      "label": "three 平衡等高 CSS px",
+      "level": "P1",
+      "expect": 0,
+      "law": "balance",
+      "args": [
+        "three.top0",
+        "three.top1",
+        "three.top2"
+      ],
+      "tol": 1
+    },
+    {
+      "id": "C13",
+      "group": "sync",
+      "label": "three 平衡文字",
+      "level": "P1",
+      "expect": "已平衡：水面等高",
+      "read": "three.badge"
+    },
+    {
+      "id": "C14",
+      "group": "motion",
+      "label": "three 過渡時描邊貼合水體 SVG px",
+      "level": "P1",
+      "expect": 0,
+      "read": "threeMid.offset0",
+      "tol": 2
+    },
+    {
+      "id": "C15",
+      "group": "model",
+      "label": "three 等深直壁假設下截面積變化（示意風險）",
+      "level": "P2",
+      "expect": 0,
+      "law": "volume",
+      "args": [
+        "threeStart.w0",
+        "threeStart.h0",
+        "three.h0",
+        "threeStart.w1",
+        "threeStart.h1",
+        "three.h1",
+        "threeStart.w2",
+        "threeStart.h2",
+        "three.h2"
+      ],
+      "tol": 300,
+      "assumption": "僅假設截面等深，非教材定量要求"
+    },
+    {
+      "id": "C16",
+      "group": "requirement",
+      "label": "curved 杯數",
+      "level": "P1",
+      "expect": 2,
+      "read": "curved.n"
+    },
+    {
+      "id": "C17",
+      "group": "model",
+      "label": "斜杯靜止水面中央高度差 CSS px",
+      "level": "P1",
+      "expect": 0,
+      "law": "balance",
+      "args": [
+        "curved.center0",
+        "curved.center1"
+      ],
+      "tol": 1
+    },
+    {
+      "id": "C18",
+      "group": "sync",
+      "label": "curved 平衡文字",
+      "level": "P1",
+      "expect": "已平衡：水面等高",
+      "read": "curved.badge"
+    },
+    {
+      "id": "C19",
+      "group": "motion",
+      "label": "curved 過渡時描邊貼合水體 SVG px",
+      "level": "P1",
+      "expect": 0,
+      "read": "curvedMid.offset0",
+      "tol": 2
+    },
+    {
+      "id": "C20",
+      "group": "visual",
+      "label": "curved 靜止液面兩端高差 CSS px 0",
+      "level": "P0",
+      "expect": 0,
+      "read": "curved.edge0",
+      "tol": 1
+    },
+    {
+      "id": "C21",
+      "group": "visual",
+      "label": "curved 靜止液面兩端高差 CSS px 1",
+      "level": "P0",
+      "expect": 0,
+      "read": "curved.edge1",
+      "tol": 1
+    },
+    {
+      "id": "C22",
+      "group": "control",
+      "label": "重設後通道關閉",
+      "level": "P1",
+      "expect": "關閉",
+      "read": "reset.valve"
+    },
+    {
+      "id": "C23",
+      "group": "sync",
+      "label": "重設後仍等待預測",
+      "level": "P1",
+      "expect": "通道關閉，等待預測",
+      "read": "reset.badge"
+    }
+  ]
+}

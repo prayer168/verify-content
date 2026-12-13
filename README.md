@@ -1,8 +1,15 @@
-# verify-content v2.0
+# verify-content v3.0.0
 
 **多媒體內容查證 Skill**
 
 `verify-content` 是一套面向 ChatGPT / Codex / Claude Code 等 Agent 工作流的事實查核規格，支援文字、網址、圖片、影片、音訊、PDF、Office 文件、Spreadsheet 與科學研究內容。
+
+## 互動教材驗證
+保留 Quick、Standard、Deep。Interactive 模式核對需求、物理模型、動態畫面和教學回饋。詳見 [操作說明](references/interactive.md)。使用 Python 3.10 以上，在技能目錄執行以下基準檢查，輸出到新目錄。
+
+    python scripts/audit.py examples/models.json results
+
+網頁測試另需 Playwright 與 Chromium。只執行已審閱的測試計畫，依教材調整選擇器、預期值與容差。
 
 ## 核心特色
 - Atomic Claim Extraction

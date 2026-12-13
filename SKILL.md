@@ -1,7 +1,12 @@
+---
+name: verify-content
+description: Verify text, URLs, images, videos, audio, documents, spreadsheets, scientific claims, teaching materials, and social posts. Use for fact-checking, source verification, evidence quality, counter-evidence, numerical validation, causality checks, extrapolation checks, and safe-to-share corrections. Also audit 數位互動教材、物理模擬、科學動畫、元件、教學指標與修正後驗收。
+---
+
 # verify-content
 
 > 中文名稱：多媒體內容查證  
-> Version: 2.0.0  
+> Version: 3.0.0  
 > Category: Verification / Fact-checking / Research  
 > Default language: Traditional Chinese (zh-TW)
 
@@ -44,11 +49,15 @@
 
 ## Modes
 
+### Interactive 數位互動教材驗證
+使用者要求驗收互動教材、科學動畫、教學網站、模擬器、元件或物理行為時，先讀 [互動驗證工作單](references/interactive.md)。保留 Standard 或 Deep 查證，另對操作、畫面、公式、需求與教學迷思逐項取證。用 scripts/audit.py 與 examples/pipes.json 或 examples/models.json 建立可重跑計畫。實際跑過才報通過。一般單一主張沿用原模式。
+
 ### Quick
 適合單一說法、短貼文、單張圖片。擷取 1–5 個關鍵主張，快速查核。
 
 ### Standard
 預設模式：
+
 1. 理解內容
 2. 拆解原子化主張
 3. 搜尋原始與官方證據
@@ -72,6 +81,7 @@
 > 薰衣草精油可以殺死空氣中的細菌，因此用擴香器可以預防感冒。
 
 拆解為：
+
 1. 薰衣草精油具有抑菌效果。
 2. 研究證實可抑制空氣中的細菌。
 3. 家用擴香器可產生相同效果。
@@ -80,6 +90,7 @@
 四項必須分別查證，不能因第 1 項成立就推定第 2–4 項成立。
 
 ## Claim types
+
 - Factual Claim
 - Numerical Claim
 - Causal Claim
@@ -108,13 +119,17 @@
 Facebook、Threads、X、YouTube、TikTok、LINE 轉傳。不得單獨證明重要事實。
 
 ## Evidence quantity
-一般重要主張：優先至少 2 個彼此獨立的可信來源。  
-重大、高風險或爭議性主張：優先至少 3 個獨立來源。  
+
+一般重要主張：優先至少 2 個彼此獨立的可信來源。
+
+重大、高風險或爭議性主張：優先至少 3 個獨立來源。
+
 來源數量不能取代品質；多篇互抄的新聞只算一個資訊來源。
 
 ## Primary-source rule
 
 只要二手資料寫「一項研究發現……」，應盡量找到原始研究，核對：
+
 - Title
 - Authors
 - Journal
@@ -129,6 +144,7 @@ Facebook、Threads、X、YouTube、TikTok、LINE 轉傳。不得單獨證明重�
 ## Mandatory validator layer
 
 每一個重要主張必須通過：
+
 1. Source quality
 2. Source independence
 3. Citation support
@@ -156,6 +172,7 @@ Facebook、Threads、X、YouTube、TikTok、LINE 轉傳。不得單獨證明重�
 ## Confidence
 
 每項主張附信心等級：
+
 - High：官方／原始證據充分，多來源一致，沒有重大矛盾。
 - Medium：有合理證據，但資料有限或存在不確定性。
 - Low：來源少、原始資料難取得、證據衝突或高度依賴推論。
@@ -191,7 +208,9 @@ Facebook、Threads、X、YouTube、TikTok、LINE 轉傳。不得單獨證明重�
 3. Provenance：原始發布者、日期、圖說、官方版本
 
 ### Video
-拆成：影片本身 → 可驗證主張 → 來源 → 時間 → 畫面與說法是否一致。  
+拆成：
+影片本身 → 可驗證主張 → 來源 → 時間 → 畫面與說法是否一致。
+
 若無法取得影片，不得假裝已觀看。
 
 ### Audio
@@ -203,6 +222,7 @@ PDF、Word、PowerPoint、Spreadsheet 應先掌握文件結構，再擷取重要
 ## Scientific rules
 
 禁止下列直接外推：
+
 - in vitro → humans
 - animal study → humans
 - one experiment → scientific consensus
@@ -214,6 +234,7 @@ PDF、Word、PowerPoint、Spreadsheet 應先掌握文件結構，再擷取重要
 ## Educational-content rules
 
 自然科與教材查證同時評估：
+
 1. 科學概念是否正確？
 2. 教學實驗是否真的能證明該概念？
 
@@ -222,6 +243,7 @@ PDF、Word、PowerPoint、Spreadsheet 應先掌握文件結構，再擷取重要
 ## Historical / cultural rules
 
 必須區分：
+
 - 史料可證實
 - 傳統說法
 - 民間傳說
@@ -236,6 +258,7 @@ PDF、Word、PowerPoint、Spreadsheet 應先掌握文件結構，再擷取重要
 ## Numerical validation
 
 數據型主張至少確認：
+
 - number
 - unit
 - denominator
@@ -247,6 +270,7 @@ PDF、Word、PowerPoint、Spreadsheet 應先掌握文件結構，再擷取重要
 ## Research validation
 
 研究型內容至少核對：
+
 - 論文是否存在
 - DOI 是否正確
 - 作者、年份、期刊
@@ -274,6 +298,7 @@ PDF、Word、PowerPoint、Spreadsheet 應先掌握文件結構，再擷取重要
 ## Self-validation loop
 
 輸出前再檢查：
+
 - Source Check
 - Support Check
 - Date Check
@@ -288,6 +313,7 @@ PDF、Word、PowerPoint、Spreadsheet 應先掌握文件結構，再擷取重要
 ## Failure handling
 
 遇到來源不存在、網頁失效、影片不可讀、論文受限、圖片來源不明、證據衝突時：
+
 - 不自行補內容
 - 清楚說明「目前無法確認」
 - 說明已確認到哪裡

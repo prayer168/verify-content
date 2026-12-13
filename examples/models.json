@@ -1,0 +1,90 @@
+{
+  "title": "獨立公式基準測試",
+  "checks": [
+    {
+      "id": "C01",
+      "group": "model",
+      "label": "shadow",
+      "level": "P0",
+      "expect": 2,
+      "law": "shadow",
+      "args": [
+        2,
+        45
+      ],
+      "tol": 1e-07
+    },
+    {
+      "id": "C02",
+      "group": "model",
+      "label": "torque",
+      "level": "P0",
+      "expect": 0,
+      "law": "torque",
+      "args": [
+        2,
+        3,
+        3,
+        2
+      ],
+      "tol": 1e-07
+    },
+    {
+      "id": "C03",
+      "group": "model",
+      "label": "fall",
+      "level": "P0",
+      "expect": 19.6,
+      "law": "fall",
+      "args": [
+        9.8,
+        2
+      ],
+      "tol": 1e-07
+    },
+    {
+      "id": "C04",
+      "group": "model",
+      "label": "lens",
+      "level": "P0",
+      "expect": -10,
+      "law": "lens",
+      "args": [
+        10,
+        5
+      ],
+      "tol": 1e-07
+    },
+    {
+      "id": "C05",
+      "group": "model",
+      "label": "volume",
+      "level": "P0",
+      "expect": 0,
+      "law": "volume",
+      "args": [
+        2,
+        10,
+        6,
+        1,
+        0,
+        8
+      ],
+      "tol": 1e-07
+    },
+    {
+      "id": "C06",
+      "group": "model",
+      "label": "balance",
+      "level": "P0",
+      "expect": 0,
+      "law": "balance",
+      "args": [
+        4,
+        4,
+        4
+      ],
+      "tol": 1e-07
+    }
+  ]
+}
