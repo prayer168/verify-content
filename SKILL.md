@@ -1,12 +1,16 @@
 ---
 name: verify-content
-description: Verify text, URLs, images, videos, audio, documents, spreadsheets, scientific claims, teaching materials, and social posts. Use for fact-checking, source verification, evidence quality, counter-evidence, numerical validation, causality checks, extrapolation checks, and safe-to-share corrections. Also audit 數位互動教材、物理模擬、科學動畫、元件、教學指標與修正後驗收。
+metadata:
+  version: 3.2.0
+description: 影片 G1–G8、時效與科學模型查證、互動修正及複驗。 Verify text, URLs, images, videos, audio, documents, spreadsheets, scientific claims, teaching materials, and social posts. Use for fact-checking, source verification, evidence quality, counter-evidence, numerical validation, causality checks, extrapolation checks, and safe-to-share corrections. Also audit 數位互動教材、物理模擬、科學動畫、元件、教學指標與修正後驗收。
 ---
+
+各媒體查證有問題時啟用 [互動決策與影片驗收](references/video.md)，只查時不改。影片逐項追蹤版本與證據。
 
 # verify-content
 
 > 中文名稱：多媒體內容查證  
-> Version: 3.0.0  
+> Version: 3.2.0
 > Category: Verification / Fact-checking / Research  
 > Default language: Traditional Chinese (zh-TW)
 

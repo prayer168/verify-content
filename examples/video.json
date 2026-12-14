@@ -1,0 +1,1 @@
+{"channel":"ai-watch","revision":"demo-only","model":"v1","checks":[{"id":"C1-G3","gate":"G3","kind":"origin","actual":"實測","expected":"官方宣稱","evidence":"示範資料，尚無實測","level":"P1","action":"標註官方口徑"}]}

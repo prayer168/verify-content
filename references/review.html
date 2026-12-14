@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>查證決策</title>
+<style>body,dialog{font:17px/1.6 system-ui;color:#153348}dialog{border:0;border-radius:14px;width:min(780px,88vw)}dialog::backdrop{background:#17364dcc}article{padding:12px;border-bottom:1px solid #dde4e9}button,select,input{font:inherit;padding:6px;margin:4px}button{background:#075c55;color:white;border:none;border-radius:6px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}</style>
+<button onclick="panel.showModal()">檢視問題</button>
+<dialog id="panel"><h2>選擇處理方式</h2>僅匯出提案。需確認後才修改原檔。<br>
+<button onclick="batch(false)">全部已確認錯誤</button><button onclick="batch(true)">優先 P0／P1</button><button onclick="panel.close()">僅看報告</button>
+<div id="list"></div><button id="download">匯出已選決策</button></dialog>
+<script>
+const issues=/*DATA*/;
+const controls=issues.map(r=>{
+ const a=document.createElement('article'), t=document.createElement('pre'),s=document.createElement('select'),n=document.createElement('input');
+ t.textContent=[r.level,r.id,r.time,r.status,r.label,r.actual,'→',r.expected,r.evidence,r.impact,r.action].map(v=>typeof v==='object'?JSON.stringify(v):v).join(' ');
+ for(const [v,l] of Object.entries({'':'逐項選擇',fix:'建議修正',sample:'先看替代小樣',keep:'保留原樣',defer:'延後',mute:'本版本不再提醒',investigate:'深入查證',skip:'略過',custom:'自訂'})) s.add(new Option(l,v));
+ n.placeholder='原因、教學簡化或其他方案';a.append(t,s,n);list.append(a);return {r,s,n}
+});
+function batch(high){for(const {r,s} of controls)s.value=r.status==='FAIL'&&(!high||['P0','P1'].includes(r.level))?'fix':''}
+download.onclick=()=>{const a=document.createElement('a');a.download='proposals.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(controls.filter(x=>x.s.value).map(({r,s,n})=>({id:r.id,choice:s.value,note:n.value,fingerprint:r.fingerprint})))],{type:'application/json'}));a.click()};
+if(issues.length)panel.showModal()
+</script></html>
