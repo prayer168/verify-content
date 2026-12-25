@@ -1,8 +1,8 @@
 ---
 name: verify-content
 metadata:
-  version: 3.2.0
-description: 影片 G1–G8、時效與科學模型查證、互動修正及複驗。 Verify text, URLs, images, videos, audio, documents, spreadsheets, scientific claims, teaching materials, and social posts. Use for fact-checking, source verification, evidence quality, counter-evidence, numerical validation, causality checks, extrapolation checks, and safe-to-share corrections. Also audit 數位互動教材、物理模擬、科學動畫、元件、教學指標與修正後驗收。
+  version: 3.3.0
+description: 跨領域 Kahoot、Wayground（Quizizz）題庫查證、審題、核對答案與匯入相容性，逐題逐選項，不抽查。影片 G1–G8、時效與科學模型查證、互動修正及複驗。 Verify text, URLs, images, videos, audio, documents, spreadsheets, scientific claims, teaching materials, and social posts. Use for fact-checking, source verification, evidence quality, counter-evidence, numerical validation, causality checks, extrapolation checks, and safe-to-share corrections. Also audit 數位互動教材、物理模擬、科學動畫、元件、教學指標與修正後驗收。
 ---
 
 各媒體查證有問題時啟用 [互動決策與影片驗收](references/video.md)，只查時不改。影片逐項追蹤版本與證據。
@@ -10,7 +10,7 @@ description: 影片 G1–G8、時效與科學模型查證、互動修正及複�
 # verify-content
 
 > 中文名稱：多媒體內容查證  
-> Version: 3.2.0
+> Version: 3.3.0
 > Category: Verification / Fact-checking / Research  
 > Default language: Traditional Chinese (zh-TW)
 
@@ -52,6 +52,9 @@ description: 影片 G1–G8、時效與科學模型查證、互動修正及複�
 - 多媒體混合輸入
 
 ## Modes
+
+### Question Bank 跨領域題庫驗證（優先於 Quick）
+查證、審查、校對或複驗 Kahoot!、Wayground（含舊稱 Quizizz）題庫或其單題時，一律先讀 [八道題庫驗證程序](references/question-bank.md)。不限學科、年級、語言、題型與載體。保留 Standard／Deep 證據標準與原有媒體查核。逐題逐選項全查，禁止抽查。先建立獨立清冊，再用 scripts/bank_check.py 檢查覆蓋與未決項。缺題、缺選項、資料不足或未完成複驗不得宣告全庫通過。
 
 ### Interactive 數位互動教材驗證
 使用者要求驗收互動教材、科學動畫、教學網站、模擬器、元件或物理行為時，先讀 [互動驗證工作單](references/interactive.md)。保留 Standard 或 Deep 查證，另對操作、畫面、公式、需求與教學迷思逐項取證。用 scripts/audit.py 與 examples/pipes.json 或 examples/models.json 建立可重跑計畫。實際跑過才報通過。一般單一主張沿用原模式。
