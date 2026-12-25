@@ -1,4 +1,6 @@
-# verify-content v3.3.0
+# verify-content v3.4.0
+
+[平台實測指南](references/platform-preview.md)涵蓋實際匯入、草稿讀回、學生端逐項作答、解析比對、計分限制與證據清冊。
 
 查核 Kahoot 或 Wayground（Quizizz）題庫時，啟用[跨領域題庫驗證](references/question-bank.md)，逐題逐選項，不抽查。用 Python 3 執行 scripts/bank_check.py 核對紀錄完整性。
 
