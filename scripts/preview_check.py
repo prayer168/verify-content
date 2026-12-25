@@ -1,5 +1,6 @@
 """Check draft evidence coverage, not platform behaviour or screenshot contents."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -18,6 +19,7 @@ def build(bank):
     require(bank["complete"] and type(bank["total"]) is type(bank["units"]) is int
             and bank["total"] == len(bank["items"])
             and bank["units"] == sum(len(q["checks"]) for q in bank["items"]), "清冊不完整")
+    require(type(bank.get("captureReview", False)) is bool, "captureReview")
     play = scope != "import"
     result = dict(digest=base["digest"], draft=bank["draft"], platform=bank["platform"],
                   scope=scope, version=bank["version"], items={})
@@ -34,6 +36,9 @@ def build(bank):
             item = fields("readback" if unit in q["checks"] else "")
             if play:
                 item.update(fields("action score"), level="")
+                if bank.get("captureReview"):
+                    item.update(scoring="", capture=dict(questionId="", unit="", before="", after="",
+                                                         stable=False, legible=False, file="", sha256=""))
             row["units"][unit] = item
         result["items"][q["id"]] = row
     return result
@@ -45,6 +50,34 @@ def check(bank, log, root):
 
     def flag(path, status="pending"):
         issues.append((path, status))
+
+    expected_run = build(bank)
+    seen = set()
+
+    def audit_capture(qid, unit, data, path):
+        frame = data.get("capture")
+        if not isinstance(frame, dict):
+            flag(path + " 缺圖證")
+            return
+        if any(frame.get(k) != qid for k in ("before", "after", "questionId")) or frame.get("unit") != unit:
+            flag(path + " 截圖題號或選項不符")
+        if frame.get("stable") is not True or frame.get("legible") is not True:
+            flag(path + " 轉場或可讀性待核")
+        name = frame.get("file")
+        if not filled(name) or Path(name).is_absolute():
+            flag(path + " 缺圖檔相對路徑")
+            return
+        p = (root / name).resolve()
+        if (root not in p.parents or not p.is_file() or not p.stat().st_size
+                or p.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp")):
+            flag(path + " 圖檔無效")
+            return
+        if p in seen:
+            flag(path + " 重用同一圖檔")
+        seen.add(p)
+        digest = frame.get("sha256")
+        if not filled(digest) or hashlib.sha256(p.read_bytes()).hexdigest() != digest.lower():
+            flag(path + " 圖檔雜湊不符")
 
     def visit(expected, actual, path):
         if not isinstance(expected, dict):
@@ -77,10 +110,30 @@ def check(bank, log, root):
             if level != "graded" and isinstance(score, dict) and score.get("state") == "pass":
                 flag(path + " 操作不足以驗分")
         for k, val in expected.items():
-            if k in actual and not (k == "level" and val == ""):
+            if k == "capture" and "scoring" in expected and expected["scoring"] == "":
+                continue
+            if k in actual and not (k in ("level", "scoring") and val == ""):
                 visit(val, actual[k], path + "/" + k)
 
-    visit(build(bank), log, "run")
+    visit(expected_run, log, "run")
+    if bank.get("captureReview") and bank["scope"] != "import" and isinstance(log, dict):
+        def mapping(obj):
+            return obj if isinstance(obj, dict) else {}
+
+        for qid, row in expected_run["items"].items():
+            actual = mapping(mapping(log.get("items")).get(qid))
+            for unit in row["units"]:
+                data = mapping(mapping(actual.get("units")).get(unit))
+                path = f"run/items/{qid}/units/{unit}"
+                audit_capture(qid, unit, data, path)
+                source = data.get("scoring")
+                if source not in ("official", "simulated", "unavailable"):
+                    flag(path + " 未記計分來源")
+                if source != "official" or data.get("level") != "graded":
+                    if data.get("level") == "graded" or mapping(data.get("score")).get("state") == "pass":
+                        flag(path + " 模擬回饋或未交卷不得驗分")
+                    if mapping(log.get("total")).get("state") == "pass":
+                        flag(path + " 缺實際判分，總分待驗")
     return (2 if any(s == "pending" for _, s in issues) else int(bool(issues))), issues
 
 
