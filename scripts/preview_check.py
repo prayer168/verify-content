@@ -1,9 +1,10 @@
-"""Check draft evidence coverage, not platform behaviour or screenshot contents."""
+"""Check draft evidence coverage, including optional calibrated radio markers."""
 import argparse
 import hashlib
 import json
 from pathlib import Path
 
+import selection_check
 from bank_check import filled, read, require, template
 
 
@@ -21,6 +22,11 @@ def build(bank):
             and bank["units"] == sum(len(q["checks"]) for q in bank["items"]), "清冊不完整")
     require(type(bank.get("captureReview", False)) is bool, "captureReview")
     play = scope != "import"
+    if "selectionProfile" in bank:
+        require(play and bank.get("captureReview"), "勾選檢查須啟用預覽圖證")
+        selection_check.validate_profile(bank["selectionProfile"])
+        require(all(len(q["checks"]) == len(bank["selectionProfile"]["boxes"]) for q in bank["items"]),
+                "勾選區數與選項數不同")
     result = dict(digest=base["digest"], draft=bank["draft"], platform=bank["platform"],
                   scope=scope, version=bank["version"], items={})
     result.update(fields("draftStatus" + (" import" if scope != "preview" else "")
@@ -39,6 +45,8 @@ def build(bank):
                 if bank.get("captureReview"):
                     item.update(scoring="", capture=dict(questionId="", unit="", before="", after="",
                                                          stable=False, legible=False, file="", sha256=""))
+                    if "selectionProfile" in bank and unit in q["checks"]:
+                        item["capture"].update(order=[], selectedBefore="", selectedAfter="", rejected=[])
             row["units"][unit] = item
         result["items"][q["id"]] = row
     return result
@@ -126,6 +134,13 @@ def check(bank, log, root):
                 data = mapping(mapping(actual.get("units")).get(unit))
                 path = f"run/items/{qid}/units/{unit}"
                 audit_capture(qid, unit, data, path)
+                if "selectionProfile" in bank and "readback" in row["units"][unit]:
+                    checks = [key for key, value in row["units"].items() if "readback" in value]
+                    try:
+                        selection_check.audit(root, mapping(data.get("capture")), unit, checks,
+                                              bank["selectionProfile"])
+                    except (ValueError, OSError, RuntimeError) as exc:
+                        flag(path + " " + str(exc))
                 source = data.get("scoring")
                 if source not in ("official", "simulated", "unavailable"):
                     flag(path + " 未記計分來源")

@@ -1,6 +1,8 @@
-# verify-content v3.5.0
+# verify-content v3.6.0
 
 [平台實測指南](references/platform-preview.md)涵蓋實際匯入、草稿讀回、學生端逐項作答、解析比對、計分限制與證據清冊。
+
+[自然與健康案例](references/science-health.md)涵蓋轉場、勾選錯位、棄用舊圖、補拍及預覽計分。可選用 Pillow 驗證已校準的單選標記。
 
 [英數案例與逐項圖證驗收](references/preview-evidence.md)說明如何處理上一題殘影、補拍、模擬分數及未交卷。新預覽清冊使用 captureReview。
 
