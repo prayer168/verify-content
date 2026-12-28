@@ -1,4 +1,6 @@
-# verify-content v3.8.0
+# verify-content v3.9.0
+
+多份草稿線上回歸先讀[批次回歸與異常重試](references/online-batch.md)，以 scripts/regression_check.py 核對起訖草稿、教材版本、有效圖證與待驗項。
 
 補齊教材或重新匯入時，先讀[短文與校園示意圖內嵌驗收](references/inline-material.md)。另存修正版，包含未改題在內全庫複驗。文字前綴模式搭配 scripts/inline_check.py。
 
