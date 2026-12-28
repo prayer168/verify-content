@@ -1,8 +1,8 @@
 ---
 name: verify-content
 metadata:
-  version: 3.7.0
-description: 跨領域 Kahoot、Wayground（Quizizz）題庫查證、審題、核對答案與實際匯入、學生端預覽、跨草稿回歸、共用教材完整性、轉場與截圖核對、勾選位置與異常補拍、逐項作答、計分與解析驗證，逐題逐選項，不抽查。影片 G1–G8、時效與科學模型查證、互動修正及複驗。 Verify text, URLs, images, videos, audio, documents, spreadsheets, scientific claims, teaching materials, and social posts. Use for fact-checking, source verification, evidence quality, counter-evidence, numerical validation, causality checks, extrapolation checks, and safe-to-share corrections. Also audit 數位互動教材、物理模擬、科學動畫、元件、教學指標與修正後驗收。
+  version: 3.8.0
+description: 跨領域 Kahoot、Wayground（Quizizz）題庫查證、審題、核對答案與實際匯入、學生端預覽、跨草稿回歸、共用教材完整性、短文與校園圖內嵌、重新匯入及全庫複驗、轉場與截圖核對、勾選位置與異常補拍、逐項作答、計分與解析驗證，逐題逐選項，不抽查。影片 G1–G8、時效與科學模型查證、互動修正及複驗。 Verify text, URLs, images, videos, audio, documents, spreadsheets, scientific claims, teaching materials, and social posts. Use for fact-checking, source verification, evidence quality, counter-evidence, numerical validation, causality checks, extrapolation checks, and safe-to-share corrections. Also audit 數位互動教材、物理模擬、科學動畫、元件、教學指標與修正後驗收。
 ---
 
 各媒體查證有問題時啟用 [互動決策與影片驗收](references/video.md)，只查時不改。影片逐項追蹤版本與證據。
@@ -10,7 +10,7 @@ description: 跨領域 Kahoot、Wayground（Quizizz）題庫查證、審題、�
 # verify-content
 
 > 中文名稱：多媒體內容查證  
-> Version: 3.7.0
+> Version: 3.8.0
 > Category: Verification / Fact-checking / Research  
 > Default language: Traditional Chinese (zh-TW)
 
@@ -59,6 +59,8 @@ description: 跨領域 Kahoot、Wayground（Quizizz）題庫查證、審題、�
 要求實際匯入、草稿讀回、學生端預覽、作答、計分或解析實測時，另讀[平台實測流程](references/platform-preview.md)，搭配 scripts/preview_check.py。先讀[英數修正與截圖驗收](references/preview-evidence.md)。自然、健康或涉及預覽圖證時另讀[修題與補拍驗收](references/science-health.md)。新預覽清冊啟用 captureReview，逐項操作，區分模擬回饋與正式判分，保留草稿不發布。
 
 跨題組、共用材料或草稿回歸須讀[六領域回歸驗收](references/regression.md)。逐題區分獨立作答與外附教材，分開驗收主持端正解、學生選取、正式得分與平台解析。
+
+補齊教材或重新匯入時，先讀[短文與校園示意圖內嵌驗收](references/inline-material.md)。另存修正版，包含未改題在內全庫複驗。文字前綴模式搭配 scripts/inline_check.py。
 
 ### Interactive 數位互動教材驗證
 使用者要求驗收互動教材、科學動畫、教學網站、模擬器、元件或物理行為時，先讀 [互動驗證工作單](references/interactive.md)。保留 Standard 或 Deep 查證，另對操作、畫面、公式、需求與教學迷思逐項取證。用 scripts/audit.py 與 examples/pipes.json 或 examples/models.json 建立可重跑計畫。實際跑過才報通過。一般單一主張沿用原模式。

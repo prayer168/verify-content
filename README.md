@@ -1,4 +1,6 @@
-# verify-content v3.7.0
+# verify-content v3.8.0
+
+補齊教材或重新匯入時，先讀[短文與校園示意圖內嵌驗收](references/inline-material.md)。另存修正版，包含未改題在內全庫複驗。文字前綴模式搭配 scripts/inline_check.py。
 
 跨題組、共用材料或草稿回歸須讀[六領域回歸驗收](references/regression.md)。逐題區分獨立作答與外附教材，分開驗收主持端正解、學生選取、正式得分與平台解析。
 
