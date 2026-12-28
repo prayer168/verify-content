@@ -63,6 +63,30 @@ def audit(root, frame, unit, checks, profile):
     require(root in path.parents and path.is_file(), "圖檔位置異常")
     observed = order[detect(path, profile)]
     require(observed == unit, "圖中勾選位置不符，實見 " + observed)
+    audit_rejected(root, frame, path)
+
+
+def audit_host(root, frame, checks, answer, profiles):
+    """Identify the host key independently of the participant's click."""
+    order = frame.get("order")
+    require(isinstance(order, list) and all(map(filled, order)) and sorted(order) == sorted(checks),
+            "主持端當輪排列缺漏")
+    name = frame.get("file")
+    require(filled(name) and not Path(name).is_absolute(), "主持端缺圖")
+    path = (root / name).resolve()
+    require(root in path.parents and path.is_file(), "主持端圖檔位置異常")
+    try:
+        from PIL import Image
+    except ImportError as exc:
+        raise ValueError("缺少 Pillow，須人工核對") from exc
+    with Image.open(path) as im:
+        matches = [p for p in profiles if p["size"] == list(im.size)]
+    require(len(matches) == 1, "主持端尺寸須唯一校準")
+    require(order[detect(path, matches[0])] == checks[answer - 1], "主持端勾號與標答不符")
+    audit_rejected(root, frame, path)
+
+
+def audit_rejected(root, frame, path):
     rejected = frame.get("rejected")
     require(isinstance(rejected, list), "缺補拍紀錄欄")
     seen = {path}

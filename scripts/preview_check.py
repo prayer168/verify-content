@@ -27,6 +27,16 @@ def build(bank):
         selection_check.validate_profile(bank["selectionProfile"])
         require(all(len(q["checks"]) == len(bank["selectionProfile"]["boxes"]) for q in bank["items"]),
                 "勾選區數與選項數不同")
+    if "hostProfiles" in bank:
+        profiles = bank["hostProfiles"]
+        require(play and bank.get("captureReview") and bank["platform"] == "Kahoot"
+                and "selectionProfile" not in bank and isinstance(profiles, list) and profiles,
+                "主持端勾號僅適用 Kahoot 單選預覽，須與學生勾選分開")
+        for profile in profiles:
+            selection_check.validate_profile(profile)
+            for q in bank["items"]:
+                require(len(profile["boxes"]) == len(q["checks"]) and type(q.get("answer")) is int
+                        and 1 <= q["answer"] <= len(q["checks"]), "主持端須有單一有效標答及對應區域")
     result = dict(digest=base["digest"], draft=bank["draft"], platform=bank["platform"],
                   scope=scope, version=bank["version"], items={})
     result.update(fields("draftStatus" + (" import" if scope != "preview" else "")
@@ -45,6 +55,8 @@ def build(bank):
                 if bank.get("captureReview"):
                     item.update(scoring="", capture=dict(questionId="", unit="", before="", after="",
                                                          stable=False, legible=False, file="", sha256=""))
+                    if "hostProfiles" in bank and unit in q["checks"]:
+                        item["capture"].update(order=[], rejected=[])
                     if "selectionProfile" in bank and unit in q["checks"]:
                         item["capture"].update(order=[], selectedBefore="", selectedAfter="", rejected=[])
             row["units"][unit] = item
@@ -139,6 +151,13 @@ def check(bank, log, root):
                     try:
                         selection_check.audit(root, mapping(data.get("capture")), unit, checks,
                                               bank["selectionProfile"])
+                    except (ValueError, OSError, RuntimeError) as exc:
+                        flag(path + " " + str(exc))
+                if "hostProfiles" in bank and "readback" in row["units"][unit]:
+                    q = next(q for q in bank["items"] if q["id"] == qid)
+                    try:
+                        selection_check.audit_host(root, mapping(data.get("capture")), q["checks"],
+                                                   q["answer"], bank["hostProfiles"])
                     except (ValueError, OSError, RuntimeError) as exc:
                         flag(path + " " + str(exc))
                 source = data.get("scoring")

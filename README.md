@@ -1,4 +1,6 @@
-# verify-content v3.6.0
+# verify-content v3.7.0
+
+跨題組、共用材料或草稿回歸須讀[六領域回歸驗收](references/regression.md)。逐題區分獨立作答與外附教材，分開驗收主持端正解、學生選取、正式得分與平台解析。
 
 [平台實測指南](references/platform-preview.md)涵蓋實際匯入、草稿讀回、學生端逐項作答、解析比對、計分限制與證據清冊。
 

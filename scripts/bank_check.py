@@ -31,6 +31,7 @@ def read(path):
 
 def template(bank):
     require(filled(bank["version"]) and type(bank["complete"]) is bool, "版本或完整性不明")
+    require(type(bank.get("materialReview", False)) is bool, "materialReview")
     rows = {}
     require(isinstance(bank["items"], list) and bank["items"], "空題庫")
     for q in bank["items"]:
@@ -38,9 +39,15 @@ def template(bank):
         require(filled(key) and key not in rows and filled(q["stem"]), f"題號或題幹異常 {key}")
         require(isinstance(units, list) and units and all(map(filled, units))
                 and len(set(units)) == len(units), f"{key} 檢核單元空白或重複")
+        if bank.get("materialReview"):
+            require(type(q.get("needsMaterial")) is bool, f"{key} 共用教材依賴未判定")
+            if q["needsMaterial"]:
+                require(filled(q.get("materialRef")), f"{key} 缺教材識別")
         rows[key] = {
             "steps": {s: dict(state="", note="") for s in STEPS},
             "checks": {u: dict(state="", note="", evidence="", confidence="") for u in units}}
+        if bank.get("materialReview") and q["needsMaterial"]:
+            rows[key]["delivery"] = {"教材交付": dict(state="", note="", mode="", evidence="")}
     digest = hashlib.sha256(json.dumps(bank, sort_keys=True).encode()).hexdigest()
     return dict(version=bank["version"], digest=digest, items=rows)
 
@@ -72,6 +79,13 @@ def check(bank, report):
                 state = entry.get("state")
                 label = f"{key} / {name}"
                 valid = filled(entry.get("note")) and state in ("pass", "fail")
+                if group == "delivery":
+                    mode = entry.get("mode")
+                    valid = valid and filled(entry.get("evidence")) and (
+                        (mode in ("embedded", "provided") and state == "pass")
+                        or (mode == "missing" and state == "fail"))
+                    if mode == "missing" and actual[key].get("steps", {}).get("完整性", {}).get("state") != "fail":
+                        errors.append(label + " 缺教材須標記完整性有誤")
                 if group == "checks":
                     valid = valid and filled(entry.get("evidence")) and entry.get("confidence") in ("High", "Medium", "Low")
                     reviewed += int(valid)
