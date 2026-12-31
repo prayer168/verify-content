@@ -17,6 +17,13 @@ class Batch(unittest.TestCase):
     def test_identity(self):
         identity(self.spec, self.bank, self.start, self.start)
 
+    def test_wayground_draft_labels(self):
+        for label in ("這是一個草稿活動", "這是一份草稿活動"):
+            end = dict(url="d", status=label)
+            identity(self.spec, self.bank, self.start, end)
+            with self.assertRaises(ValueError):
+                identity(self.spec, self.bank, self.start, dict(end, draft=False))
+
     def test_wrong_revision(self):
         with self.assertRaises(ValueError):
             identity(self.spec, dict(self.bank, version="old"), self.start, self.start)

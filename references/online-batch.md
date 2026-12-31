@@ -1,5 +1,7 @@
 # 多份既有草稿的線上回歸
 
+Wayground 新舊中文標籤、斷線重定位與同圖判定見[兩輪操作核對](repeated-preview.md)。
+
 沿用 question-bank.md、platform-preview.md、regression.md、inline-material.md、preview-evidence.md 與 science-health.md。每次重新上線都新建證據目錄。單純回歸使用 preview，補齊後重新匯入才使用 both。舊檔回放只能驗收既有紀錄。未經授權不改動、不發布、不開正式場次。
 
 ## 選版與共用教材

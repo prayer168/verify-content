@@ -1,5 +1,7 @@
 # 跨草稿回歸驗收
 
+Wayground 新舊中文標籤、斷線重定位與同圖判定見[兩輪操作核對](repeated-preview.md)。
+
 先讀 question-bank.md，預覽另讀 platform-preview.md、preview-evidence.md、science-health.md。本頁補充既有八道程序。新回歸逐份建立清冊，以平台、草稿識別、版本雜湊、題號、當輪選項、操作時間與證據路徑串接。重複教材也分平台驗證，不抽查。不將私有連結、帳號、原始截圖或教材提交到公開技能。
 
 補齊教材或重新匯入時，先讀[短文與校園示意圖內嵌驗收](inline-material.md)。另存修正版，包含未改題在內全庫複驗。文字前綴模式搭配 scripts/inline_check.py。

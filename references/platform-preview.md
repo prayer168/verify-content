@@ -1,5 +1,7 @@
 # Kahoot 與 Wayground 實際匯入和學生端驗證
 
+Wayground 新舊中文標籤、斷線重定位與同圖判定見[兩輪操作核對](repeated-preview.md)。
+
 跨題組、共用材料或草稿回歸須讀[六領域回歸驗收](regression.md)。逐題區分獨立作答與外附教材，分開驗收主持端正解、學生選取、正式得分與平台解析。
 
 涉及選取位置與轉場，須讀[自然健康與補拍驗收](science-health.md)。先按[英數案例與截圖驗收](preview-evidence.md)檢查題目可獨立作答、轉場與補拍。新 preview 或 both 清冊先設 captureReview 為 true。

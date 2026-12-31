@@ -1,8 +1,8 @@
 ---
 name: verify-content
 metadata:
-  version: 3.10.0
-description: 跨領域 Kahoot、Wayground（Quizizz）題庫查證、審題、核對答案與實際匯入、學生端預覽、多份草稿線上回歸、混合版本核對、異常重試、同雜湊判定與經典模式補拍、共用教材完整性、短文與校園圖內嵌、重新匯入及全庫複驗、轉場與截圖核對、勾選位置與異常補拍、逐項作答、計分與解析驗證，逐題逐選項，不抽查。影片 G1–G8、時效與科學模型查證、互動修正及複驗。 Verify text, URLs, images, videos, audio, documents, spreadsheets, scientific claims, teaching materials, and social posts. Use for fact-checking, source verification, evidence quality, counter-evidence, numerical validation, causality checks, extrapolation checks, and safe-to-share corrections. Also audit 數位互動教材、物理模擬、科學動畫、元件、教學指標與修正後驗收。
+  version: 3.11.0
+description: 跨領域 Kahoot、Wayground（Quizizz）題庫查證、審題、核對答案與實際匯入、學生端預覽、多份草稿線上回歸、混合版本核對、異常重試、新舊中文介面、同雜湊判定與經典模式補拍、共用教材完整性、短文與校園圖內嵌、重新匯入及全庫複驗、轉場與截圖核對、勾選位置與異常補拍、逐項作答、計分與解析驗證，逐題逐選項，不抽查。影片 G1–G8、時效與科學模型查證、互動修正及複驗。 Verify text, URLs, images, videos, audio, documents, spreadsheets, scientific claims, teaching materials, and social posts. Use for fact-checking, source verification, evidence quality, counter-evidence, numerical validation, causality checks, extrapolation checks, and safe-to-share corrections. Also audit 數位互動教材、物理模擬、科學動畫、元件、教學指標與修正後驗收。
 ---
 
 各媒體查證有問題時啟用 [互動決策與影片驗收](references/video.md)，只查時不改。影片逐項追蹤版本與證據。
@@ -10,7 +10,7 @@ description: 跨領域 Kahoot、Wayground（Quizizz）題庫查證、審題、�
 # verify-content
 
 > 中文名稱：多媒體內容查證  
-> Version: 3.10.0
+> Version: 3.11.0
 > Category: Verification / Fact-checking / Research  
 > Default language: Traditional Chinese (zh-TW)
 
@@ -62,7 +62,7 @@ description: 跨領域 Kahoot、Wayground（Quizizz）題庫查證、審題、�
 
 補齊教材或重新匯入時，先讀[短文與校園示意圖內嵌驗收](references/inline-material.md)。另存修正版，包含未改題在內全庫複驗。文字前綴模式搭配 scripts/inline_check.py。
 
-相同 SHA-256、重新作答或經典模式補拍時，先讀[重做與截圖判定](references/repeated-preview.md)，以 scripts/repeat_check.py 交叉核對操作紀錄。
+Wayground 中文介面用語切換、相同 SHA-256、重新作答或經典模式補拍時，先讀[重做與截圖判定](references/repeated-preview.md)，以 scripts/repeat_check.py 交叉核對操作紀錄。
 
 多份草稿線上回歸先讀[批次回歸與異常重試](references/online-batch.md)，以 scripts/regression_check.py 核對起訖草稿、教材版本、有效圖證與待驗項。
 

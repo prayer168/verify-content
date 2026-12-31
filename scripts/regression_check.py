@@ -18,7 +18,7 @@ def identity(spec, bank, start, end):
             "草稿識別、平台或版本不符")
     require(all(x.get("draft") is True or
                 (x.get("draft") is None and str(x.get("status", "")).strip()
-                 in ("你的草稿", "這是一個草稿活動", "- status: 已儲存至：你的草稿"))
+                 in ("你的草稿", "這是一個草稿活動", "這是一份草稿活動", "- status: 已儲存至：你的草稿"))
                 for x in (start, end)), "缺起訖草稿證據")
     require(bank["scope"] == "preview" and bank["captureReview"] is True
             and bank["materialReview"] is True, "須啟用預覽、教材及圖證")

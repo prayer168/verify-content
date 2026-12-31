@@ -1,6 +1,6 @@
-# verify-content v3.10.0
+# verify-content v3.11.0
 
-相同 SHA-256、重新作答或經典模式補拍時，先讀[重做與截圖判定](references/repeated-preview.md)，以 scripts/repeat_check.py 交叉核對操作紀錄。
+Wayground 中文介面用語切換、相同 SHA-256、重新作答或經典模式補拍時，先讀[重做與截圖判定](references/repeated-preview.md)，以 scripts/repeat_check.py 交叉核對操作紀錄。
 
 多份草稿線上回歸先讀[批次回歸與異常重試](references/online-batch.md)，以 scripts/regression_check.py 核對起訖草稿、教材版本、有效圖證與待驗項。
 
